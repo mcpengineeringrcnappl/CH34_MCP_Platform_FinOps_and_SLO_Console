@@ -1,0 +1,159 @@
+{
+  "chapter": 34,
+  "title": "MCP Platform FinOps and SLO Console",
+  "concept": "Platform Observability, Cost Management, Capacity and SLO Engineering",
+  "domain": "Digital Advertising",
+  "policy": "Define metric cardinality limits, trace propagation, cost attribution and budget alerts.",
+  "entities": [
+    "Metric",
+    "trace",
+    "SLI",
+    "SLO",
+    "tenant cost",
+    "forecast"
+  ],
+  "capabilities": [
+    {
+      "name": "slo_dashboard",
+      "description": "SLO dashboard",
+      "server": "primary"
+    },
+    {
+      "name": "capacity_forecast",
+      "description": "capacity forecast",
+      "server": "primary"
+    },
+    {
+      "name": "cost_allocation",
+      "description": "cost allocation",
+      "server": "primary"
+    },
+    {
+      "name": "anomaly_review",
+      "description": "anomaly review",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "finops-review",
+  "records": [
+    {
+      "id": "05e80c95-fb0e-4107-9319-7e27004be58e",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Metric / synthetic alpha",
+      "kind": "Metric",
+      "data": {
+        "requests": 10000,
+        "errors": 18,
+        "slo": 0.999,
+        "cost_minor": 125000,
+        "budget_minor": 160000
+      }
+    },
+    {
+      "id": "ca3d4def-c42e-479b-9298-184beb12784f",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Metric / synthetic beta",
+      "kind": "Metric",
+      "data": {
+        "requests": 10000,
+        "errors": 18,
+        "slo": 0.999,
+        "cost_minor": 125000,
+        "budget_minor": 160000
+      }
+    },
+    {
+      "id": "57a3c6e8-975c-4ffe-a283-66d72ec57cc6",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Metric / synthetic alpha",
+      "kind": "Metric",
+      "data": {
+        "requests": 10000,
+        "errors": 18,
+        "slo": 0.999,
+        "cost_minor": 125000,
+        "budget_minor": 160000
+      }
+    },
+    {
+      "id": "1c1c1350-4c72-4c61-b0bc-671ecfe378a8",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Metric / synthetic beta",
+      "kind": "Metric",
+      "data": {
+        "requests": 10000,
+        "errors": 18,
+        "slo": 0.999,
+        "cost_minor": 125000,
+        "budget_minor": 160000
+      }
+    }
+  ],
+  "example_parameters": {
+    "growth_factor": 1.2
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "growth_factor": {
+        "type": "number",
+        "default": 1.2,
+        "minimum": 0.1,
+        "maximum": 10
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "requests": {
+        "type": "integer"
+      },
+      "errors": {
+        "type": "integer"
+      },
+      "slo": {
+        "type": "number"
+      },
+      "cost_minor": {
+        "type": "integer"
+      },
+      "budget_minor": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "requests",
+      "errors",
+      "slo",
+      "cost_minor",
+      "budget_minor"
+    ]
+  },
+  "ui_port": 5207,
+  "api_port": 8034,
+  "accent": "#365f88",
+  "personas": [
+    "FinOps analyst",
+    "SRE",
+    "product manager"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

@@ -1,0 +1,15 @@
+
+> mcp-ch34-mcp-platform-finops-and-slo-console@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-UJxbbC
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 110ms
+ ✓ src/learning.test.tsx (10 tests) 292ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:28:39
+   Duration  976ms (environment 38%, tests 26%, transform 15%, setup 11%, import 9%)
+
